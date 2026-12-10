@@ -56,7 +56,7 @@ export default async function Hero() {
           {heading}
         </h1>
 
-        <div className="flex flex-col items-start gap-4">
+        <div className="flex flex-col items-start gap-8">
           <p
             data-reveal
             className="max-w-[479px] text-[18px] leading-[1.35] font-light text-blue whitespace-pre-line [--reveal-delay:150ms]"
