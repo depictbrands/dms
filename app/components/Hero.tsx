@@ -17,6 +17,19 @@ function resolveCta(
   return cta?.label && cta?.href ? { label: cta.label, href: cta.href } : fallback;
 }
 
+/*
+ * Phone layout when a portrait (9:16) video is uploaded.
+ * The video keeps its real 9:16 shape and is pinned to the bottom of the hero, so the
+ * whole frame is always visible. In the current cut the subject (the three circles)
+ * never rises above about 52% of the frame, which is 0.85 × section-width above the
+ * bottom edge. Bottom padding on the copy reserves that band plus a 32px gap; %
+ * padding is relative to width, so it scales with the phone. If the animation is
+ * re-cut, update the 85%.
+ */
+const MOBILE_VIDEO_CLASSES =
+  "inset-x-0 bottom-0 w-full aspect-9/16 md:inset-0 md:size-full md:aspect-auto";
+const MOBILE_TEXT_PADDING = "pb-[calc(85%+32px)]";
+
 export default async function Hero() {
   const hero = await getHomeHero();
 
@@ -25,16 +38,26 @@ export default async function Hero() {
   const primaryCta = resolveCta(hero?.primaryCta, FALLBACK.primaryCta);
   const secondaryCta = resolveCta(hero?.secondaryCta, FALLBACK.secondaryCta);
   const posterUrl = hero?.posterUrl ?? undefined;
+  /** With a portrait cut, phones get a bottom-anchored 9:16 video below the copy (see MOBILE_* below). */
+  const hasMobileVideo = Boolean(hero?.mobileVideoUrl);
 
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-[640px] overflow-hidden bg-cream bg-cover bg-center lg:min-h-[990px]"
-      style={posterUrl ? { backgroundImage: `url(${posterUrl})` } : undefined}
+      className={`relative isolate flex min-h-[640px] overflow-hidden bg-cream bg-cover bg-center lg:min-h-[990px] ${
+        hasMobileVideo ? "md:bg-(image:--hero-poster)" : "bg-(image:--hero-poster)"
+      }`}
+      style={
+        posterUrl
+          ? ({ "--hero-poster": `url(${posterUrl})` } as React.CSSProperties)
+          : undefined
+      }
     >
-      {hero?.videoUrl && (
+      {(hero?.videoUrl || hero?.mobileVideoUrl) && (
         <video
-          className="absolute inset-0 -z-10 size-full object-cover motion-reduce:hidden"
+          className={`absolute -z-10 object-cover motion-reduce:hidden ${
+            hasMobileVideo ? MOBILE_VIDEO_CLASSES : "inset-0 size-full"
+          }`}
           autoPlay
           muted
           loop
@@ -43,11 +66,26 @@ export default async function Hero() {
           poster={posterUrl}
           aria-hidden="true"
         >
-          <source src={hero.videoUrl} type={hero.videoMimeType ?? undefined} />
+          {/* The browser plays the first <source> whose media query matches, so the
+              portrait cut must come first. 767.98px sits just under Tailwind's md (48rem). */}
+          {hero.mobileVideoUrl && (
+            <source
+              src={hero.mobileVideoUrl}
+              type={hero.mobileVideoMimeType ?? undefined}
+              media="(max-width: 767.98px)"
+            />
+          )}
+          {hero.videoUrl && (
+            <source src={hero.videoUrl} type={hero.videoMimeType ?? undefined} />
+          )}
         </video>
       )}
 
-      <div className="flex w-full flex-col items-start gap-6 px-5 pt-24 pb-16 md:gap-8 md:px-[50px] md:pt-40 lg:gap-10 lg:pr-[70px] lg:pl-[17.3%] lg:pt-75">
+      <div
+        className={`flex w-full flex-col items-start gap-6 px-5 pt-24 md:gap-8 md:pb-16 ${
+          hasMobileVideo ? MOBILE_TEXT_PADDING : "pb-16"
+        } md:px-[50px] md:pt-40 lg:gap-10 lg:pr-[70px] lg:pl-[17.3%] lg:pt-75`}
+      >
         <h1
           id="hero-heading"
           data-reveal="heading"

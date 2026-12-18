@@ -154,6 +154,14 @@ export const homePage = defineType({
           options: { accept: "video/mp4,video/webm" },
         }),
         defineField({
+          name: "mobileBackgroundVideo",
+          title: "Background video (mobile, portrait)",
+          description:
+            "Optional portrait version played on screens narrower than 768px. Export at 1080 × 1920 (9:16) and keep the key motion centred. Falls back to the background video above when empty.",
+          type: "file",
+          options: { accept: "video/mp4,video/webm" },
+        }),
+        defineField({
           name: "posterImage",
           title: "Poster image",
           description:

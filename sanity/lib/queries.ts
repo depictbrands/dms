@@ -23,6 +23,8 @@ export const HOME_HERO_QUERY = defineQuery(`
     secondaryCta { label, href },
     "videoUrl": backgroundVideo.asset->url,
     "videoMimeType": backgroundVideo.asset->mimeType,
+    "mobileVideoUrl": mobileBackgroundVideo.asset->url,
+    "mobileVideoMimeType": mobileBackgroundVideo.asset->mimeType,
     "posterUrl": posterImage.asset->url
   }
 `);
@@ -34,6 +36,8 @@ export type HeroContent = {
   secondaryCta?: { label?: string | null; href?: string | null } | null;
   videoUrl?: string | null;
   videoMimeType?: string | null;
+  mobileVideoUrl?: string | null;
+  mobileVideoMimeType?: string | null;
   posterUrl?: string | null;
 };
 
