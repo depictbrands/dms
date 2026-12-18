@@ -16,6 +16,14 @@ export const siteSettings = defineType({
       group: "footer",
     }),
     defineField({
+      name: "footerCtaUrl",
+      title: "“Let’s Talk” button link",
+      description: "Where the footer’s Let’s Talk button goes. It opens in a new tab. The button is hidden until this is set.",
+      type: "url",
+      group: "footer",
+      validation: (rule) => rule.uri({ scheme: ["http", "https", "mailto"] }),
+    }),
+    defineField({
       name: "social",
       title: "Social links",
       description: "Leave a field empty to hide that icon.",

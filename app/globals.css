@@ -25,6 +25,12 @@
   --color-base-black: #231f20;
   --color-apple-grey: #f5f5f7;
   --color-yellow: #e7a437;
+
+  /* Text styles (Figma). Pair h4 with font-display. */
+  --text-h4: 31.1px; /* MADE Mirage Regular */
+  --text-h4--line-height: 34.21px;
+  --text-small-2: 12.5px; /* Lato Regular */
+  --text-small-2--line-height: 1.4;
 }
 
 body {

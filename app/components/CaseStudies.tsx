@@ -75,9 +75,9 @@ export default async function CaseStudies() {
     <section
       id="case-studies"
       aria-label="Case studies"
-      className="scroll-mt-[127px] px-5 py-20 md:px-[50px] lg:px-[70px] lg:py-[136px]"
+      className="scroll-mt-[127px] px-5 py-20 md:px-[50px] md:py-28 lg:px-[70px] lg:py-34"
     >
-      <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-6 md:gap-8 lg:gap-10">
         <p data-reveal className="max-w-[1041px] text-[22px] leading-[1.15] font-light text-base-black md:text-[28.5px] md:leading-[31.35px]">
           {intro}
         </p>

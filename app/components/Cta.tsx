@@ -44,8 +44,8 @@ export default async function Cta() {
           />
         </div>
 
-        <div className="flex flex-col items-start justify-center gap-[31px] px-6 py-12 md:px-12 lg:py-0 lg:pr-[107px] lg:pl-[49px]">
-          <div className="flex max-w-[692px] flex-col gap-6 text-white md:gap-9">
+        <div className="flex flex-col items-start justify-center gap-6 md:gap-8 lg:gap-10 px-6 py-12 md:px-12 lg:py-0 lg:pr-[107px] lg:pl-[49px]">
+          <div className="flex max-w-[692px] flex-col gap-6 md:gap-8 lg:gap-10 text-white">
             <h2
               id="cta-heading"
               data-reveal="heading"

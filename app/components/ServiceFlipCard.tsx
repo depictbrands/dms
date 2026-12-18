@@ -80,14 +80,14 @@ export default function ServiceFlipCard({ card }: { card: ServiceCardData }) {
         {/* Back */}
         <span className={`${face} flex rotate-y-180 flex-col gap-8 px-6 pt-10 pb-6`}>
           {card.services.map((service) => (
-            <span key={service.id} className="flex flex-col gap-2">
+            <span key={service.id} className="flex max-w-[237px] flex-col gap-2">
               {service.title && (
-                <span className="block font-display text-[21.6px] leading-[23.76px] font-bold uppercase">
+                <span className="block font-display text-h4 font-normal">
                   {service.title}
                 </span>
               )}
               {service.description && (
-                <span className="block max-w-[235px] text-[12.5px] leading-[25.2px] font-normal">
+                <span className="block max-w-[229px] text-small-2 font-normal">
                   {service.description}
                 </span>
               )}

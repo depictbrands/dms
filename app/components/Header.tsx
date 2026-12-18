@@ -35,7 +35,7 @@ export default function Header() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-[15px] leading-[25.2px] uppercase whitespace-nowrap text-ink-muted transition-colors hover:text-blue"
+                  className="text-[15px] leading-[25.2px] uppercase whitespace-nowrap text-ink-muted transition-colors hover:text-orange"
                 >
                   {link.label}
                 </Link>

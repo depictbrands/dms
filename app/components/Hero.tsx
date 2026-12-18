@@ -47,7 +47,7 @@ export default async function Hero() {
         </video>
       )}
 
-      <div className="flex w-full max-w-[calc(800px+2*137px)] flex-col items-start gap-6 px-5 pt-24 pb-16 md:px-[50px] lg:px-[137px] lg:pt-[176px]">
+      <div className="flex w-full flex-col items-start gap-6 px-5 pt-24 pb-16 md:gap-8 md:px-[50px] md:pt-40 lg:gap-10 lg:pr-[70px] lg:pl-[17.3%] lg:pt-75">
         <h1
           id="hero-heading"
           data-reveal="heading"
@@ -56,7 +56,7 @@ export default async function Hero() {
           {heading}
         </h1>
 
-        <div className="flex flex-col items-start gap-8">
+        <div className="flex flex-col items-start gap-6 md:gap-8 lg:gap-10">
           <p
             data-reveal
             className="max-w-[479px] text-[18px] leading-[1.35] font-light text-blue whitespace-pre-line [--reveal-delay:150ms]"

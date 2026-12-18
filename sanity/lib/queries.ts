@@ -213,12 +213,14 @@ export async function getHomeCta(): Promise<CtaContent | null> {
 export const SITE_SETTINGS_QUERY = defineQuery(`
   *[_type == "siteSettings" && _id == "siteSettings"][0] {
     footerDescription,
+    footerCtaUrl,
     social { facebook, instagram, linkedin }
   }
 `);
 
 export type SiteSettingsContent = {
   footerDescription?: string | null;
+  footerCtaUrl?: string | null;
   social?: {
     facebook?: string | null;
     instagram?: string | null;

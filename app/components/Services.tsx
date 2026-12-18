@@ -92,7 +92,7 @@ export default async function Services() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="scroll-mt-[127px] bg-cream-white px-5 py-20 md:px-[50px] lg:pt-[164px] lg:pb-[192px]"
+      className="scroll-mt-[127px] bg-cream-white px-5 py-20 md:px-[50px] md:py-28 lg:py-34"
     >
       <h2
         id="services-heading"
@@ -102,7 +102,7 @@ export default async function Services() {
         {heading}
       </h2>
 
-      <ul className="mt-12 flex flex-wrap justify-center gap-2 lg:mt-[142px]">
+      <ul className="mt-6 flex flex-wrap justify-center gap-4 md:mt-8 lg:mt-10 lg:gap-8">
         {items.map((card, index) => (
           <li
             key={card.id}

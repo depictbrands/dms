@@ -53,10 +53,10 @@ export default async function Process() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="scroll-mt-[127px] bg-white px-5 py-20 md:px-[50px] lg:pt-[86px] lg:pb-[183px]"
+      className="scroll-mt-[127px] bg-white px-5 py-20 md:px-[50px] md:py-28 lg:py-34"
     >
       <div className="mx-auto max-w-[1089px]">
-        <div className="flex flex-col gap-6 text-blue md:gap-9">
+        <div className="flex flex-col gap-6 md:gap-8 lg:gap-10 text-blue">
           <h2
             id="process-heading"
             data-reveal="heading"
@@ -72,7 +72,7 @@ export default async function Process() {
           </p>
         </div>
 
-        <div className="mt-10 grid items-start gap-8 lg:mt-[57px] lg:grid-cols-[503fr_556fr] lg:gap-[17px] lg:pl-[5px]">
+        <div className="mt-6 grid items-start gap-8 md:mt-8 lg:mt-10 lg:grid-cols-[503fr_556fr] lg:gap-[17px] lg:pl-[5px]">
           <div data-reveal className="[--reveal-delay:150ms]">
             <ProcessAccordion steps={steps.length > 0 ? steps : FALLBACK.steps} />
           </div>

@@ -1,6 +1,5 @@
 import Header from "./components/Header";
 import CaseStudies from "./components/CaseStudies";
-import Cta from "./components/Cta";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import Process from "./components/Process";
@@ -15,7 +14,6 @@ export default function Home() {
         <CaseStudies />
         <Services />
         <Process />
-        <Cta />
       </main>
       <Footer />
     </>
